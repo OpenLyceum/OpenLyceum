@@ -1,12 +1,12 @@
 # AGENTS.md — OpenLyceum superproject
 
-This repo is a **thin workspace bootstrapper**, not an application. It tracks its own root files (`README.md`, `bootstrap.sh`, `.gitignore`, `.gitattributes`, `.claude/`, the logos, `review-log.md`, and this file). The teaching materials in `handouts/` are local only and gitignored. Every member repo (`Baton/`, `.github/`, the sims, `Almanach/`, …) is an **independent git repo** cloned in by `bootstrap.sh` and gitignored here, so `git status` in the superproject stays clean no matter what state they're in.
+This repo is a **thin workspace bootstrapper**, not an application. It tracks its own root files (`README.md`, `bootstrap.sh`, `test-bootstrap.sh`, `.gitignore`, `.gitattributes`, `.claude/`, the logos, `review-log.md`, and this file). The teaching materials in `handouts/` are local only and gitignored. Every member repo (`Baton/`, `.github/`, the sims, `Almanach/`, …) is an **independent git repo** cloned in by `bootstrap.sh` and gitignored here, so `git status` in the superproject stays clean no matter what state they're in.
 
 ## Before doing anything
 
 - **There is no `package.json` at the root.** Do not run `npm install` / `npm run build` / tests here. All dev, lint, typecheck, build, and test commands live **inside each member repo** — `cd` into it first.
 - **Member repos are independent.** To change a sim, `cd <SimName>` and branch/commit/push there. Nothing in this superproject needs updating afterward (no submodules, no pointers). Don't `git add` member-repo paths from here — they're ignored.
-- **If the workspace is incomplete**, run `./bootstrap.sh` (re-runnable; skips repos already present). It clones `Baton` first, then hands off to `Baton/scripts/clone-fleet.sh`, which reads the catalog. Flags (forwarded to `clone-fleet.sh`): `--simulation`, `--update` (fast-forward existing), `--dry-run`, `--https`, `--quiet`.
+- **If the workspace is incomplete**, run `./bootstrap.sh` (re-runnable; skips repos already present). It clones `Baton` first, then hands off to `Baton/scripts/clone-fleet.sh`, which reads the catalog. Flags (forwarded to `clone-fleet.sh`): `--simulation`, `--update` (fast-forward existing), `--dry-run` (needs Baton already on disk), `--https`, plus the catalog filters `--type`, `--status`, `--only`, `--skip`.
 
 ## Where the guidance lives (read in this order)
 
@@ -48,4 +48,4 @@ Authoritative docs are **not** in this superproject — they live in the cloned 
 
 ## Tracking new files in this superproject
 
-`.gitignore` ignores everything (`/*`) then re-includes an allowlist (the root files listed at the top, plus `CONVENTIONS.md` / `ACCESSIBILITY.md` placeholders). **To commit a new root-level file here, add a `!/your-file` line to `.gitignore`** — otherwise it stays ignored. `handouts/` is deliberately left out of the allowlist: handouts and answer keys stay on the local machine and are never committed. Member-repo contents need no entry; the top-level `/*` already covers them (so stray artifacts like `ACPhasor.zip` are ignored too).
+`.gitignore` ignores everything (`/*`) then re-includes an allowlist (the root files listed at the top). **To commit a new root-level file here, add a `!/your-file` line to `.gitignore`** — otherwise it stays ignored. `handouts/` is deliberately left out of the allowlist: handouts and answer keys stay on the local machine and are never committed. Member-repo contents need no entry; the top-level `/*` already covers them (so stray artifacts like `ACPhasor.zip` are ignored too).

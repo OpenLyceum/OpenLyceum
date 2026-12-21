@@ -3,7 +3,7 @@
 Thin **workspace bootstrapper** for the [OpenLyceum](https://github.com/OpenLyceum)
 organization. This repo tracks the bootstrap files and review log; it has **no
 submodules**. Running the script clones the whole org — every simulation, the shared
-infrastructure, and the hardware/tooling libraries — side by side in one directory, which is
+infrastructure, and the shared tooling — side by side in one directory, which is
 exactly the layout the Baton scripts expect.
 
 Each member repo stays a fully independent git repo with its own remote, branches, issues, and
@@ -31,15 +31,15 @@ repos already present are skipped:
 ./bootstrap.sh --https         # clone over HTTPS instead of SSH
 ```
 
-A dry run uses the local Baton checkout and catalog without fetching updates.
-On a fresh workspace, run the regular setup first to enable previews.
+A dry run uses the local Baton checkout and catalog without fetching updates, so it needs Baton
+on disk: on a fresh workspace, run `./bootstrap.sh` once before using `--dry-run`.
 
 The cloned repos are git-ignored here, so `git status` in this superproject stays clean no
 matter what state the member repos are in.
 
 ## Layout
 
-After `./bootstrap.sh`, the workspace holds two infrastructure repos plus the member repos:
+After `./bootstrap.sh`, the workspace holds the infrastructure and tooling repos plus the simulations:
 
 | Repo | Type | Purpose |
 |---|---|---|
@@ -47,6 +47,7 @@ After `./bootstrap.sh`, the workspace holds two infrastructure repos plus the me
 | [`Baton`](https://github.com/OpenLyceum/Baton) | tool | Org **orchestration**: reusable CI/CD workflows, the cross-repo automation scripts, Dependabot templates, the machine-readable repo catalog (`structure/repos.json`), fleet conventions (`CONVENTIONS.md`, `ACCESSIBILITY.md`), SceneryStack AI reference docs (`skills/`), and the GitHub Pages landing page. |
 | [`Baseline`](https://github.com/OpenLyceum/Baseline) | tool | Immutable upstream **ground truth** for sims: pinned git clones (`scripts/fetch-baselines.sh`) and committed non-git snapshots (NAAP dumps, SPINS, etc.). |
 | [`Almanach`](https://github.com/OpenLyceum/Almanach) | tool | File-based SceneryStack knowledge base (API guides, software patterns, styling, accessibility conventions) for humans and LLM agents, published at [openlyceum.github.io/Almanach](https://openlyceum.github.io/Almanach/). |
+| [`Keystone`](https://github.com/OpenLyceum/Keystone) | tool | Shared building blocks for sims (time controls, disposal helpers, video-analysis components), published to npm as `@openlyceum/keystone`. |
 | [`SceneryStackTemplate`](https://github.com/OpenLyceum/SceneryStackTemplate) | template | GitHub template + `npm run rename` / `scaffold-screens` — new sims via **Use this template** or `Baton/scripts/create-sim.sh`. |
 | `ACPhasor`, `BackwardAcceleration`, `BasicCoordinatesAndSeasons`, `BiomechanicsArm`, `CalorimetryLab`, `CapacitorLab`, `CarnotHeatEngine`, `CartCollisions`, `CirculationLab`, `ColliderLab`, `ContourExplorer`, `CrystalLattice`, `DataLab`, `DiffractionLab`, `DopplerEffect`, `DoubleIntegralBuilder`, `ElectricFieldMapper`, `ElectricFieldOfDreams`, `Electrochemistry`, `ElectronConfiguration`, `EquilibriumLab`, `ExoplanetsDatabase`, `ExtrasolarPlanets`, `FieldBoundary`, `FluidDynamics`, `FluidPressureAndFlow`, `FourierOptics`, `GravitationalLensing`, `GravitationalWaves`, `HRDiagram`, `HabitabilityLab`, `HabitableZones`, `HeatTransfer`, `InterferometryLab`, `LadyBug`, `Lasers`, `LewisStructures`, `LightAndAtoms`, `LightPropagation`, `LimitExplorer`, `LinearTransformations`, `LockInAmplifier`, `LunarLander`, `MazeGame`, `MeanValueTheorem`, `MercuryElongations`, `MolScope`, `MotionMatch`, `MotionSensor`, `MotionsOfTheSun`, `MovingMan`, `NuclideChart`, `OpticsLab`, `OscillationsAndChaos`, `Oscilloscope`, `ParticleZoo`, `PeriodicTrends`, `PhotonInteractions`, `PlanetaryConfigurations`, `PlateTectonics`, `Precession`, `QuantumAtom3D`, `QuantumPotential`, `QubitSketch`, `RadioWaves`, `RadioactivityAndStatistics`, `RelatedRates`, `RelativisticDynamics`, `Resonance`, `RiemannSumBuilder`, `RootFinding`, `RotatingSky`, `SeismologyLab`, `SimplifiedMRI`, `SlopeFields`, `SolarSystemModels`, `SpecialRelativity`, `SpectroscopyLab`, `StandingWaves`, `StellarWobble`, `Stereochemistry`, `SternGerlach`, `TheRamp`, `TitrationLab`, `TrackLab`, `TransitHunter`, `VariableStarPhotometry`, `VernierScales`, `WaveComposer`, `Zenith` | simulation | Public `active` SceneryStack simulations (Pages + fleet-health). Draft/private catalog entries stay out of this list and out of hosted fleet jobs. |
 
