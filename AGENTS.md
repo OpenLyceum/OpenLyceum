@@ -34,7 +34,7 @@ Authoritative docs are **not** in this superproject — they live in the cloned 
 
 ## `.github` vs `Baton` split
 
-- **`.github/`** — only what GitHub *must* serve from the special repo: community-health defaults (`CONTRIBUTING.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue/PR templates, org profile) **plus** the shared `.github/AGENTS.md`. Its local `.github/.github/workflows/` only deploys the org profile page.
+- **`.github/`** — only what GitHub *must* serve from the special repo: community-health defaults (`CONTRIBUTING.md`, `LICENSE`, `CODE_OF_CONDUCT.md`, `SECURITY.md`, issue/PR templates, org profile) **plus** the shared `.github/AGENTS.md`. Its local `.github/.github/workflows/pages.yml` only deploys `docs/index.html`, a stub that redirects the old `openlyceum.github.io/.github` URL to www.openlyceum.com (the org profile page is served by GitHub directly).
 - **`Baton/`** — everything operational: CI workflows, catalog, scripts, conventions, skills, Pages.
 - Don't add workflows to `.github`, and don't add community-health files to `Baton`.
 
