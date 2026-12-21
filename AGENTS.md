@@ -1,6 +1,6 @@
 # AGENTS.md — OpenLyceum superproject
 
-This repo is a **thin workspace bootstrapper**, not an application. It tracks its own root files (`README.md`, `bootstrap.sh`, `test-bootstrap.sh`, `.gitignore`, `.gitattributes`, `.claude/`, the logos, `review-log.md`, and this file). The teaching materials in `handouts/` are local only and gitignored. Every member repo (`Baton/`, `.github/`, the sims, `Almanach/`, …) is an **independent git repo** cloned in by `bootstrap.sh` and gitignored here, so `git status` in the superproject stays clean no matter what state they're in.
+This repo is a **thin workspace bootstrapper**, not an application. It tracks its own root files (`README.md`, `bootstrap.sh`, `test-bootstrap.sh`, `.gitignore`, `.gitattributes`, `.claude/`, the logos, and this file). The teaching materials in `handouts/` are local only and gitignored. Every member repo (`Baton/`, `.github/`, the sims, `Almanach/`, …) is an **independent git repo** cloned in by `bootstrap.sh` and gitignored here, so `git status` in the superproject stays clean no matter what state they're in.
 
 ## Before doing anything
 

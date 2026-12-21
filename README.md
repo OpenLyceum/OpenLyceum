@@ -1,7 +1,7 @@
 # OpenLyceum
 
 Thin **workspace bootstrapper** for the [OpenLyceum](https://github.com/OpenLyceum)
-organization. This repo tracks the bootstrap files and review log; it has **no
+organization. This repo tracks the bootstrap files and workspace docs; it has **no
 submodules**. Running the script clones the whole org — every simulation, the shared
 infrastructure, and the shared tooling — side by side in one directory, which is
 exactly the layout the Baton scripts expect.
