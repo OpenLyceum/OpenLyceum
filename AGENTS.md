@@ -30,7 +30,7 @@ Authoritative docs are **not** in this superproject — they live in the cloned 
   - `Baton/scripts/fleet-exec.sh --simulation -- <cmd>` — fan a command across sims (dry-run by default; `--apply` opens one PR per repo and needs a write-scoped `GH_TOKEN` locally, or the `FLEET_PAT` secret when run as the `fleet-exec.yml` workflow)
   - `Baton/scripts/fleet` (or `fleet` on PATH) — ad-hoc git across local checkouts (`fleet status -s`, `fleet pull --ff-only`); cheat sheet: `Baton/doc/fleet-git.md`
 - **`Baton/config/`** — Dependabot + Claude-settings templates synced into member repos.
-- Node version is **26** fleet-wide, kept in sync across all Baton workflows; `Baton/scripts/check-node-version.sh` enforces it (run in `baton-selfcheck.yml`). Each sim's `devEngines` makes npm refuse to run on an older local Node.
+- Node version is **26** fleet-wide, kept in sync across all Baton workflows; `Baton/scripts/check-node-version.sh` enforces it (run in `baton-selfcheck.yml`). Each sim's `devEngines` makes npm warn on an older local Node (`onFail: "warn"`, so Dependabot security updates can run).
 
 ## `.github` vs `Baton` split
 
