@@ -17,6 +17,18 @@ Authoritative docs are **not** in this superproject — they live in the cloned 
 3. **Deep per-topic** → `Baton/skills/` (index: `Baton/skills/README.md`) and `Almanach/` (VitePress knowledge base; generated `Almanach/docs/public/llms.txt` / `llms-full.txt` are LLM-consumable).
 4. **Structure & accessibility rules** → `Baton/CONVENTIONS.md` and `Baton/ACCESSIBILITY.md`, enforced by Baton's compliance check.
 
+## Sim bugs that lint, types and tests don't catch
+
+Reviews keep finding these, often in one-function changes. Check the ones that apply before you finish; details are in `.github/AGENTS.md` under the same heading.
+
+- **Buttons speak their result.** If a press changes only what's visible (Check, a prediction, Zero, Clear), call `addAccessibleContextResponse` from the button's listener, on every press, even when the result is the same as last time. Don't announce something that didn't happen.
+- **Reset All restores every control on the screen.** An on-screen checkbox that starts from a preference needs its own screen Property, reset to the preference's value. Don't bind it straight to the preference.
+- **Name the step-back button.** SceneryStack calls both step buttons "Step Forward", so pass `accessibleName` in `stepBackwardButtonOptions`.
+- **Sliders:** set `shiftKeyboardStep` (finer or equal) whenever you set `keyboardStep`.
+- **Drags:** `end` also runs on cancel and interrupt. Check `listener.interrupted` before placing anything.
+- **Computed text** must list every string it reads as a dependency, including names read inside helper functions, or it stays in the old language. Switch languages twice with a result displayed and compare it with a fresh view in the same state.
+- **`CanvasNode`** needs `invalidatePaint()` linked to each colour Property it paints with.
+
 ## Baton is the source of truth for org operations
 
 `Baton/` carries everything operational — don't duplicate it elsewhere:
